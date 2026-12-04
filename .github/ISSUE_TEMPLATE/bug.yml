@@ -1,0 +1,29 @@
+name: Bug report
+description: The Mac slept when it shouldn't have, or something else went wrong
+labels: [bug]
+body:
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model and macOS version
+      placeholder: MacBook Pro M3, macOS 26.1
+    validations:
+      required: true
+  - type: dropdown
+    id: power
+    attributes:
+      label: Power when it happened
+      options: [On battery, On charger, Charger unplugged as the lid closed, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Output of make report
+      render: text

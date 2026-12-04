@@ -1,0 +1,81 @@
+strict: true
+included:
+  - Sources
+  - Tests
+  - Package.swift
+opt_in_rules:
+  - closure_body_length
+  - contains_over_filter_count
+  - contains_over_first_not_nil
+  - discouraged_optional_boolean
+  - empty_count
+  - explicit_init
+  - fatal_error_message
+  - first_where
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - last_where
+  - legacy_multiple
+  - no_magic_numbers
+  - private_swiftui_state
+  - redundant_type_annotation
+  - sorted_first_last
+  - toggle_bool
+  - unavailable_function
+  - unneeded_parentheses_in_closure_argument
+  - unused_parameter
+  - weak_delegate
+  - yoda_condition
+disabled_rules:
+  - todo
+custom_rules:
+  no_print:
+    regex: '\bprint\('
+    message: "Use os.Logger, not print."
+    severity: error
+  no_todo_markers:
+    regex: '\b(TODO|FIXME|XXX|HACK)\b'
+    message: "Open an issue instead of leaving a marker."
+    severity: error
+  no_section_banners:
+    regex: '//\s*(MARK:|-{3,}|={3,}|\*{3,})'
+    message: "No section banners. Split the file instead."
+    severity: error
+  no_lint_suppression:
+    regex: 'swiftlint:disable'
+    message: "Fix the code instead of disabling a rule."
+    severity: error
+  no_try_bang:
+    regex: '\btry!'
+    message: "Handle the error."
+    severity: error
+cyclomatic_complexity:
+  warning: 8
+  error: 10
+function_body_length:
+  warning: 30
+  error: 40
+function_parameter_count:
+  warning: 5
+  error: 6
+file_length:
+  warning: 200
+  error: 300
+type_body_length:
+  warning: 150
+  error: 200
+line_length:
+  warning: 120
+  error: 140
+nesting:
+  type_level: 2
+identifier_name:
+  min_length: 2
+  excluded: [id, ms]
+no_magic_numbers:
+  test_parent_classes: []
+trailing_comma:
+  mandatory_comma: true
+closure_body_length:
+  warning: 20
+  error: 30
