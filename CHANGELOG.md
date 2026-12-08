@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The event log moves to `events.1.jsonl` at 1 MB, so logs stay under about 2 MB.
+
 ## 0.1.0
 
 First release.

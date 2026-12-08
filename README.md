@@ -73,7 +73,7 @@ To remove it, run `scripts/uninstall-sudo-rule.sh` or `sudo rm /etc/sudoers.d/af
 
 ## Troubleshooting
 
-`make report` reads `~/Library/Logs/Afterlid/events.jsonl` and prints how long the Mac was held awake, battery drain per hour with the lid closed, and any time it slept when it should have stayed awake. Paste its output into bug reports. The log never leaves your Mac.
+`make report` reads `~/Library/Logs/Afterlid/events.jsonl` and prints how long the Mac was held awake, battery drain per hour with the lid closed, and any time it slept when it should have stayed awake. Paste its output into bug reports. The log never leaves your Mac. At 1 MB it moves to `events.1.jsonl` and a new one starts, so the logs never take more than about 2 MB.
 
 ## Build from source
 

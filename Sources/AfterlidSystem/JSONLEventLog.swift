@@ -33,6 +33,12 @@ public final class JSONLEventLog: EventSink {
 
     private func append(_ data: Data) throws {
         let manager = FileManager.default
+        let size = (try? manager.attributesOfItem(atPath: url.path)[.size] as? UInt64) ?? 0
+        if LogRotation.shouldRotate(currentBytes: size, adding: data.count) {
+            let previous = url.deletingPathExtension().appendingPathExtension("1.jsonl")
+            try? manager.removeItem(at: previous)
+            try manager.moveItem(at: url, to: previous)
+        }
         if !manager.fileExists(atPath: url.path) {
             try manager.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             manager.createFile(atPath: url.path, contents: nil, attributes: [.posixPermissions: 0o600])
